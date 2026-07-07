@@ -7,11 +7,14 @@
 		<dict>
 			<key>AllowDNSFailover</key>
 			<true/>
+            {% if subdomain is defined %}
 			<key>MatchDomains</key>
 			<array>
-				<string>foo.example.org</string>
-				<string>bar.example.org</string>
+            {% for x in subdomain %}
+                <string>{{ x }}</string>
+            {% endfor %}
 			</array>
+            {% endif %}
             {% if fqdn is defined %}
 			<key>MatchFQDNs</key>
 			<array>

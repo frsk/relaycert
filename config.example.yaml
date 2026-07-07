@@ -2,7 +2,9 @@
 relay_url: "https://relay.example.org"
 certificate_payload: "BASE64ENCODEDPKCS12DATAGOESHERE=="
 
-# Optional — omit entirely to get an empty <array/>
+subdomain:
+  - foo.example.org
+
 fqdn:
   - "device1.example.org"
   - "device2.example.org"
