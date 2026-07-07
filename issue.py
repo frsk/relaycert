@@ -63,7 +63,7 @@ def build_pkcs12(certificate, private_key, ca_chain, friendly_name):
 
         result = subprocess.run(
             [
-                "openssl", "pkcs12", "-export",
+                "openssl", "pkcs12", "-export", "-legacy",
                 "-out", str(p12_path),
                 "-inkey", str(key_path),
                 "-in", str(cert_path),
