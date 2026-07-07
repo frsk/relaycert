@@ -1,0 +1,16 @@
+# Required — no default in the template
+relay_url: "https://relay.example.org"
+certificate_payload: "BASE64ENCODEDPKCS12DATAGOESHERE=="
+
+# Optional — omit entirely to get an empty <array/>
+fqdn:
+  - "device1.example.org"
+  - "device2.example.org"
+
+# Optional — shown with the template's built-in defaults
+# payload_name: "Relay"
+# payload_identifier: "9be43c26-0e9b-4efc-ad34-548714af5190"
+# certificate_uuid: "8797f31b-9e80-4a6e-8aac-fcbe9477c76b"
+# payload_certificate_name: "certificate.p12"
+# payload_uuid: "82a53557-6fab-44d9-ac1c-7048fd070991"
+# payload_organization: "example.org"

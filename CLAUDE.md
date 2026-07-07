@@ -5,6 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Project Structure
 - `template.mobileconfig.j2` — Jinja2 template for an Apple `.mobileconfig` profile (Managed Relay + PKCS#12 certificate payload).
 - `render.py` — renders `template.mobileconfig.j2` (or any Jinja2 template) against a YAML config. Usage: `python3 render.py <template.j2> <config.yaml> [-o output_file]`; prints to STDOUT if `-o` is omitted.
+- `config.example.yaml` — example YAML config for `render.py`, showing the required fields and the optional fields with their template defaults commented out.
 
 ## Design Decisions
 - `render.py` uses Jinja2's `StrictUndefined`: any template variable without a config value and without a `| default(...)` in the template raises a clear error (e.g. missing `relay_url` or `certificate_payload`).
