@@ -79,7 +79,7 @@ def build_pkcs12(certificate, private_key, ca_chain, friendly_name):
 
         p12_bytes = p12_path.read_bytes()
 
-    return base64.b64encode(p12_bytes).decode("ascii"), password
+    return p12_bytes, password
 
 
 def sanitize_filename(email):
@@ -103,9 +103,9 @@ def main():
         sys.exit(f"Failed to parse YAML config: {e}")
 
     certificate, private_key, ca_chain = issue_certificate(args.email, args.ttl)
-    certificate_payload, password = build_pkcs12(certificate, private_key, ca_chain, args.email)
+    p12_bytes, password = build_pkcs12(certificate, private_key, ca_chain, args.email)
 
-    context["certificate_payload"] = certificate_payload
+    context["certificate_payload"] = base64.b64encode(p12_bytes).decode("ascii")
     context["payload_identifier"] = str(uuid.uuid4())
     context["certificate_uuid"] = str(uuid.uuid4())
     context["payload_uuid"] = str(uuid.uuid4())
@@ -117,10 +117,14 @@ def main():
     except UndefinedError as e:
         sys.exit(f"Missing required variable in config: {e}")
 
-    output_path = Path(args.output_dir) / f"{sanitize_filename(args.email)}.mobileconfig"
+    stem = sanitize_filename(args.email)
+    output_path = Path(args.output_dir) / f"{stem}.mobileconfig"
+    p12_path = Path(args.output_dir) / f"{stem}.p12"
     output_path.write_text(rendered)
+    p12_path.write_bytes(p12_bytes)
 
     print(f"Wrote {output_path}", file=sys.stderr)
+    print(f"Wrote {p12_path}", file=sys.stderr)
     print(f"PKCS12 password: {password}", file=sys.stderr)
 
 
