@@ -9,7 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Design Decisions
 - `render.py` uses Jinja2's `StrictUndefined`: any template variable without a config value and without a `| default(...)` in the template raises a clear error (e.g. missing `relay_url` or `certificate_payload`).
-- Exception: `fqdn` defaults to an empty list when absent from the config, rather than erroring — the caller may intentionally omit it and handle that case downstream.
+- Exception: `fqdn` is not defaulted by `render.py` and not required. The template wraps the `MatchFQDNs` key in `{% if fqdn is defined %}`, so omitting `fqdn` from the config drops the key entirely instead of rendering an empty `<array/>`. Do not add a `setdefault("fqdn", ...)` in `render.py` — it would make `fqdn` always "defined" and break this conditional.
 - `certificate_payload` is passed through as-is; the YAML config is expected to already contain the base64-encoded PKCS#12 data (no file-reading/encoding is done by the script).
 - Dependencies (`jinja2`, `pyyaml`) are assumed to be installed separately (no bundled requirements.txt or inline script metadata).
 

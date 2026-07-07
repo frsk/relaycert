@@ -12,12 +12,14 @@
 				<string>foo.example.org</string>
 				<string>bar.example.org</string>
 			</array>
+            {% if fqdn is defined %}
 			<key>MatchFQDNs</key>
 			<array>
             {% for x in fqdn %}
                 <string>{{ x }}</string>
             {% endfor %}
 			</array>
+            {% endif %}
 			<key>PayloadDisplayName</key>
 			<string>{{ payload_name | default('Relay') }}</string>
 			<key>PayloadIdentifier</key>

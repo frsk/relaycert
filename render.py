@@ -21,8 +21,6 @@ def main():
     except yaml.YAMLError as e:
         sys.exit(f"Failed to parse YAML config: {e}")
 
-    context.setdefault("fqdn", [])
-
     template_dir = "." if "/" not in args.template else args.template.rsplit("/", 1)[0]
     template_name = args.template.rsplit("/", 1)[-1]
 
