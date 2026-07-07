@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>AllowDNSFailover</key>
+			<true/>
+			<key>MatchDomains</key>
+			<array>
+				<string>foo.example.org</string>
+				<string>bar.example.org</string>
+			</array>
+			<key>MatchFQDNs</key>
+			<array>
+            {% for x in fqdn %}
+                <string>{{ x }}</string>
+            {% endfor %}
+			</array>
+			<key>PayloadDisplayName</key>
+			<string>{{ payload_name | default('Relay') }}</string>
+			<key>PayloadIdentifier</key>
+			<string>com.apple.relay.managed.{{ payload_identifier | default('9be43c26-0e9b-4efc-ad34-548714af5190') }}</string>
+			<key>PayloadType</key>
+			<string>com.apple.relay.managed</string>
+			<key>PayloadUUID</key>
+			<string>{{ payload_identifier | default('9be43c26-0e9b-4efc-ad34-548714af5190') }}</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>Relays</key>
+			<array>
+				<dict>
+					<key>HTTP2RelayURL</key>
+					<string>{{ relay_url }}</string>
+					<key>HTTP3RelayURL</key>
+					<string>{{ relay_url }}</string>
+					<key>PayloadCertificateUUID</key>
+					<string>{{ certificate_uuid | default('8797f31b-9e80-4a6e-8aac-fcbe9477c76b') }}</string>
+				</dict>
+			</array>
+		</dict>
+		<dict>
+			<key>PayloadCertificateFileName</key>
+			<string>{{ payload_certificate_name | default('certificate.p12') }}</string>
+			<key>PayloadContent</key>
+			<data>
+            {{ certificate_payload }}
+			</data>
+			<key>PayloadDisplayName</key>
+			<string>Certificate (PKCS #12)</string>
+			<key>PayloadIdentifier</key>
+			<string>com.apple.security.pkcs12.{{ certificate_uuid | default('8797f31b-9e80-4a6e-8aac-fcbe9477c76b') }}</string>
+			<key>PayloadType</key>
+			<string>com.apple.security.pkcs12</string>
+			<key>PayloadUUID</key>
+			<string>{{ certificate_uuid | default('8797f31b-9e80-4a6e-8aac-fcbe9477c76b') }}</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>PayloadDisplayName</key>
+	<string>{{ payload_name | default('Relay') }}</string>
+	<key>PayloadIdentifier</key>
+	<string>profile.{{ payload_uuid | default('82a53557-6fab-44d9-ac1c-7048fd070991') }}</string>
+	<key>PayloadOrganization</key>
+	<string>{{ payload_organization | default('example.org') }}</string>
+	<key>PayloadScope</key>
+	<string>System</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>{{ payload_uuid | default('82a53557-6fab-44d9-ac1c-7048fd070991') }}</string>
+	<key>PayloadVersion</key>
+	<integer>2</integer>
+</dict>
+</plist>
