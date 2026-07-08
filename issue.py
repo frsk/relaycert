@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 
 import yaml
@@ -40,11 +41,12 @@ def issue_certificate(email, ttl):
     try:
         certificate = data["certificate"]
         private_key = data["private_key"]
+        expiration = int(data["expiration"])
     except KeyError as e:
         sys.exit(f"Vault response missing expected field: {e}")
 
     ca_chain = data.get("ca_chain") or [data["issuing_ca"]]
-    return certificate, private_key, ca_chain
+    return certificate, private_key, ca_chain, expiration
 
 
 def build_pkcs12(certificate, private_key, ca_chain, friendly_name):
@@ -102,13 +104,14 @@ def main():
     except yaml.YAMLError as e:
         sys.exit(f"Failed to parse YAML config: {e}")
 
-    certificate, private_key, ca_chain = issue_certificate(args.email, args.ttl)
+    certificate, private_key, ca_chain, expiration = issue_certificate(args.email, args.ttl)
     p12_bytes, password = build_pkcs12(certificate, private_key, ca_chain, args.email)
 
     context["certificate_payload"] = base64.b64encode(p12_bytes).decode("ascii")
     context["payload_identifier"] = str(uuid.uuid4())
     context["certificate_uuid"] = str(uuid.uuid4())
     context["payload_uuid"] = str(uuid.uuid4())
+    context["removal_date"] = datetime.fromtimestamp(expiration, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     try:
         rendered = render_template(TEMPLATE_PATH, context)

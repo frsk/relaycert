@@ -78,5 +78,9 @@
 	<string>{{ payload_uuid | default('82a53557-6fab-44d9-ac1c-7048fd070991') }}</string>
 	<key>PayloadVersion</key>
 	<integer>2</integer>
+            {% if removal_date is defined %}
+	<key>RemovalDate</key>
+	<date>{{ removal_date }}</date>
+            {% endif %}
 </dict>
 </plist>
