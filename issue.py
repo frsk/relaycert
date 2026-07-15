@@ -120,7 +120,8 @@ def main():
     except UndefinedError as e:
         sys.exit(f"Missing required variable in config: {e}")
 
-    stem = sanitize_filename(args.email)
+    timestamp = datetime.now(tz=timezone.utc).strftime("%Y%m%d%H%M")
+    stem = f"{timestamp}_{sanitize_filename(args.email)}"
     output_path = Path(args.output_dir) / f"{stem}.mobileconfig"
     p12_path = Path(args.output_dir) / f"{stem}.p12"
     output_path.write_text(rendered)
